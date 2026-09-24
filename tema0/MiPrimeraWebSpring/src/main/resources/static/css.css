@@ -1,0 +1,12 @@
+h1 {
+    color: aqua;
+}
+
+p{
+    color: blueviolet;
+}
+
+body{
+    max-width: 500px;
+    background-color: #d9d9d9;
+}
