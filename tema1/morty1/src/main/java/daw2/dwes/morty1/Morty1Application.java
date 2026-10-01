@@ -4,7 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Morty1Application {
+public class Morty2Application {
 
     public static void main(String[] args) {
         SpringApplication.run(Morty1Application.class, args);
