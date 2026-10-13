@@ -1,5 +1,6 @@
 package daw2.dwes.morty1.controller;
 
+import daw2.dwes.morty1.model.Location;
 import daw2.dwes.morty1.service.LocationService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -25,6 +26,14 @@ public class LocationController {
     @GetMapping("/{id}")
     public String detail(@PathVariable Long id, Model model) {
         model.addAttribute("location", service.findById(id));
+        return "locations/detail";
+    }
+
+    @GetMapping("/update/{id}")
+    public String update(@PathVariable Long id, Model model) {
+        Location updated = service.updateName(id, "Ubicación actualizada");
+
+        model.addAttribute("location", updated);
         return "locations/detail";
     }
 }

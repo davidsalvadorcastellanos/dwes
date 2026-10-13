@@ -21,5 +21,18 @@ public class LocationService {
     public Location findById(Long id) {
         return repository.findById(id).orElse(null);
     }
+
+    public Location updateName(Long id, String newName) {
+        Location location = repository.findById(id).orElse(null);
+        if (location == null) {
+            return null;
+        }
+        location.setName(newName);
+        return repository.save(location);
+    }
+
+    public Location save(Location location) {
+        return repository.save(location);
+    }
 }
 

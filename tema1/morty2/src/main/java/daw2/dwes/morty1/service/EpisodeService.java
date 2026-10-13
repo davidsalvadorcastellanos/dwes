@@ -21,5 +21,9 @@ public class EpisodeService {
     public Episode findById(Long id) {
         return repository.findById(id).orElse(null);
     }
+
+    public Episode save(Episode episode) {
+        return repository.save(episode);
+    }
 }
 
