@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resumen de personajes</title>
+</head>
+<body>
+<h1>Personajes, ubicación y episodios</h1>
+<table border="1">
+    <tr>
+        <th>Personaje</th>
+        <th>Ubicación</th>
+        <th>Nº episodios</th>
+    </tr>
+    <tr th:each="s : ${summaries}">
+        <td th:text="${s.characterName}"></td>
+        <td th:text="${s.locationName}"></td>
+        <td th:text="${s.episodeCount}"></td>
+    </tr>
+</table>
+</body>
+</html>

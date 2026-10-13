@@ -15,7 +15,7 @@ public class LocationService {
     }
 
     public List<Location> findAll() {
-        return repository.findAll();
+        return repository.findWithSpecies("Human");   // o Species.HUMAN
     }
 
     public Location findById(Long id) {

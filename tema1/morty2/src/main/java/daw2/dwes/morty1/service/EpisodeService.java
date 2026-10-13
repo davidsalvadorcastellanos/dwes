@@ -4,6 +4,7 @@ import daw2.dwes.morty1.model.Episode;
 import daw2.dwes.morty1.repository.EpisodeRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -15,7 +16,7 @@ public class EpisodeService {
     }
 
     public List<Episode> findAll() {
-        return repository.findAll();
+        return repository.findAfter(LocalDate.of(2015, 12, 31));
     }
 
     public Episode findById(Long id) {
@@ -24,6 +25,10 @@ public class EpisodeService {
 
     public Episode save(Episode episode) {
         return repository.save(episode);
+    }
+
+    public Long countEpisodes() {
+        return repository.countEpisodes();
     }
 }
 

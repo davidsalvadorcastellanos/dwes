@@ -1,5 +1,6 @@
 package daw2.dwes.morty1.service;
 
+import daw2.dwes.morty1.model.CharacterSummary;
 import daw2.dwes.morty1.model.Location;
 import daw2.dwes.morty1.repository.CharacterRepository;
 import daw2.dwes.morty1.model.Character;
@@ -13,7 +14,7 @@ import java.util.List;
 public class CharacterService {
     private final CharacterRepository repository;
     private final LocationRepository locationRepository;
-
+            ;
     public CharacterService(CharacterRepository characterRepository,
                             LocationRepository locationRepository) {
         this.repository = characterRepository;
@@ -21,7 +22,7 @@ public class CharacterService {
     }
 
     public List<Character> findAll() {
-        return repository.findAll();
+        return repository.findTallerThan(1.70f);
     }
 
     public Character findById(Long id) {
@@ -42,6 +43,10 @@ public class CharacterService {
         Location savedLocation = locationRepository.save(location);
         character.setLocation(savedLocation);
         return repository.save(character);
+    }
+
+    public List<CharacterSummary> findSummaries() {
+        return repository.findCharacterSummaries();
     }
 }
 

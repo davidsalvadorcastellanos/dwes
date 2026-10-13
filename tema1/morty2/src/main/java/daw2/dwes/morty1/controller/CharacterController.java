@@ -61,5 +61,11 @@ public class CharacterController {
         model.addAttribute("characters", service.findAll());
         return "characters/list";
     }
+
+    @GetMapping("/summary")
+    public String summary(Model model) {
+        model.addAttribute("summaries", service.findSummaries());
+        return "characters/summary";
+    }
 }
 

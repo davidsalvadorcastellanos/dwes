@@ -42,4 +42,10 @@ public class EpisodeController {
         model.addAttribute("episodes", service.findAll());
         return "episodes/list";
     }
+
+    @GetMapping("/count")
+    public String count(Model model) {
+        model.addAttribute("total", service.countEpisodes());
+        return "episodes/count";
+    }
 }
