@@ -1,11 +1,44 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 2rem auto;
+        max-width: 900px;
+        padding: 0 1rem;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+    th, td {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+    th {
+        background-color: #f4f4f4;
+    }
+    tr:hover td {
+        background-color: #fafafa;
+    }
+    a {
+        color: #1a56db;
+        text-decoration: none;
+        margin-right: 10px;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+
 <h1>Quests</h1>
 <a th:href="@{/quests/new}">Create Random Quest</a>
 <table>
 <tr><th>Title</th><th>Hero</th><th>Experience</th><th>Status</th><th>Actions</th></tr>
 <tr th:each="quest : ${quests}">
     <td th:text="${quest.title}"></td>
-    <td th:text="${quest.hero.name}"></td>
-    <td th:text="${quest.experience}"></td>
+    <td th:text="${quest.hero?.name}"></td>
+    <td th:text="${quest.experienceQuest}"></td>
     <td th:text="${quest.solved ? 'Completed' : 'Pending'}"></td>
     <td>
         <a th:if="${!quest.solved}" th:href="@{/quests/solve/{id}(id=${quest.id})}">Mark as Completed</a>

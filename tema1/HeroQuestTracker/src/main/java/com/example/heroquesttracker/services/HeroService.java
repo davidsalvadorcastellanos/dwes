@@ -1,17 +1,18 @@
-package services;
+package com.example.heroquesttracker.services;
 
-import model.Hero;
+import com.example.heroquesttracker.model.Hero;
 import org.springframework.data.repository.core.support.RepositoryMethodInvocationListener;
 import org.springframework.stereotype.Service;
-import repository.HeroRepository;
+import com.example.heroquesttracker.repository.HeroRepository;
 
 import java.util.List;
+import java.util.Random;
 
 @Service
 public class HeroService {
     private final HeroRepository heroRepository;
 
-    public HeroService(HeroRepository heroRepository, RepositoryMethodInvocationListener repositoryMethodInvocationListener) {
+    public HeroService(HeroRepository heroRepository) {
         this.heroRepository = heroRepository;
     }
 
@@ -40,5 +41,10 @@ public class HeroService {
     public void addExperience(Hero hero, Float experience){
         hero.addExperience(experience);
         heroRepository.save(hero);
+    }
+
+    public Hero getRandomHero() {
+        List<Hero> heroes = heroRepository.findAll();
+        return heroes.get(new Random().nextInt(heroes.size()));
     }
 }

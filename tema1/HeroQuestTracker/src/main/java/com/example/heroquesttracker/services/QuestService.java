@@ -1,9 +1,10 @@
-package services;
+package com.example.heroquesttracker.services;
 
-import model.Hero;
-import model.Quest;
+import com.example.heroquesttracker.model.Hero;
+import com.example.heroquesttracker.model.Quest;
+import com.example.heroquesttracker.repository.HeroRepository;
 import org.springframework.stereotype.Service;
-import repository.QuestRepository;
+import com.example.heroquesttracker.repository.QuestRepository;
 
 import java.util.List;
 import java.util.Random;
@@ -12,17 +13,21 @@ import java.util.Random;
 public class QuestService {
 
     private final QuestRepository questRepository;
+    private final HeroService heroService;
+    private final HeroRepository heroRepository;
 
-    public QuestService(QuestRepository questRepository) {
+    public QuestService(QuestRepository questRepository, HeroService heroService, HeroRepository heroRepository) {
         this.questRepository = questRepository;
+        this.heroService = heroService;
+        this.heroRepository = heroRepository;
     }
 
     public List<Quest> getAllQuests() {return questRepository.findAll();}
 
-    private void markQuestAsSolved(Long id){
+    public void markQuestAsSolved(Long id){
         Quest quest = questRepository.findById(id).orElse(null);
 
-        if (quest != null){
+        if (Boolean.TRUE.equals(quest.getSolved())) {
             return;
         }
 
@@ -35,14 +40,16 @@ public class QuestService {
         questRepository.save(quest);
     }
 
-    private void failQuest(Long id){
+    public void failQuest(Long id){
         questRepository.deleteById(id);
     }
 
-    public Quest createRandomQuest() {
+    public Quest createRandomQuest(Hero hero) {
         Quest quest = new Quest();
         quest.setTitle(generateTitle());
+        quest.setSolved(false);
         quest.setExperienceQuest(random.nextInt(101) / 10f);
+        quest.setHero(hero);
         return questRepository.save(quest);
     }
 
