@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pelicula.titulo}">Película</title>
+</head>
+<body>
+<h1 th:text="${pelicula.titulo}">Título</h1>
+
+<img th:src="${pelicula.urlPortada}" th:alt="${pelicula.titulo}" width="300">
+
+<ul>
+    <li><strong>Título:</strong> <span th:text="${pelicula.titulo}"></span></li>
+    <li><strong>Género:</strong> <span th:text="${pelicula.genero}"></span></li>
+    <li><strong>Puntuación:</strong> <span th:text="${pelicula.puntuacion}"></span></li>
+    <li><strong>Estreno:</strong>
+        <span th:text="${#temporals.format(pelicula.fechaEstreno, 'dd/MM/yyyy')}"></span></li>
+    <li><strong>IMDB:</strong>
+        <a th:href="${pelicula.urlIMDB}" target="_blank">Ver en IMDB</a></li>
+</ul>
+
+<p th:if="${pelicula.fechaEstreno.year < 2000}">
+    <strong>¡Es una película clásica!</strong>
+</p>
+<p th:unless="${pelicula.fechaEstreno.year < 2000}">
+    Es una película moderna.
+</p>
+
+<p>
+    <a th:href="@{/peliculas}">Volver al listado</a> |
+    <a th:href="@{/}">Inicio</a>
+</p>
+</body>
+</html>

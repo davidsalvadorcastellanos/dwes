@@ -1,0 +1,27 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<table border="1">
+    <thead>
+    <tr>
+        <th>Titulo</th>
+        <th>Genero</th>
+        <th>Puntuacion</th>
+        <th>IMDB</th>
+        <th>Portada</th>
+        <th>Fecha de estreno</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p, estado : ${peliculas}">
+        <td>
+            <a th:href="@{/pelicula/{pos}(pos=${estado.index})}"
+               th:text="${p.titulo}">Título</a>
+        </td>
+        <td th:text="${p.genero}">Genero</td>
+        <td th:text="${p.puntuacion}">0.0</td>
+        <td><a th:href="${p.urlIMDB}" target="_blank">Ver IMDB </a></td>
+        <td><img th:src="${p.urlPortada}" width="80" alt="Portada"></td>
+        <td th:text="${#temporals.format(p.fechaEstreno, 'dd/MM/yyyy')}">01/01/2000</td>
+    </tr>
+    </tbody>
+</table>
+</html>
