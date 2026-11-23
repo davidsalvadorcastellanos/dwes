@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('Episodes Count')}"></head>
+<body>
+<nav th:replace="~{menu :: menu('episodes')}"></nav>
+
+<div class="container">
+    <h1>Total de episodios</h1>
+    <p>Hay <strong th:text="${total}">0</strong> episodios.</p>
+</div>
+
+<th:block th:replace="~{common :: scripts}"></th:block>
+</body>
+</html>

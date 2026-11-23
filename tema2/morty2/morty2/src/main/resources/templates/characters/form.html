@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('Character Form')}"></head>
+<body>
+<nav th:replace="~{menu :: menu('characters')}"></nav>
+
+<div class="container">
+    <h1 th:text="${character.id == null} ? 'New character' : 'Edit character'">Character</h1>
+
+    <form th:action="@{/characters/save}" th:object="${character}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" class="form-control" id="name" th:field="*{name}" required maxlength="255"/>
+        </div>
+
+        <div class="form-group">
+            <label for="status">Status</label>
+            <input type="text" class="form-control" id="status" th:field="*{status}" maxlength="50"/>
+        </div>
+
+        <div class="form-group">
+            <label for="species">Species</label>
+            <input type="text" class="form-control" id="species" th:field="*{species}" maxlength="100"/>
+        </div>
+
+        <div class="form-group">
+            <label for="type">Type</label>
+            <input type="text" class="form-control" id="type" th:field="*{type}" maxlength="100"/>
+        </div>
+
+        <div class="form-group">
+            <label for="gender">Gender</label>
+            <select class="form-control" id="gender" th:field="*{gender}">
+                <option th:each="g : ${genders}" th:value="${g}" th:text="${g}"></option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="image">Image URL</label>
+            <input type="text" class="form-control" id="image" th:field="*{image}" maxlength="255"/>
+        </div>
+
+        <div class="form-group">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" step="any" min="0" class="form-control" id="weight" th:field="*{weight}"/>
+        </div>
+
+        <div class="form-group">
+            <label for="height">Height (m)</label>
+            <input type="number" step="any" min="0" class="form-control" id="height" th:field="*{height}"/>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a th:href="@{/characters}" class="btn btn-default">Cancel</a>
+    </form>
+</div>
+
+<th:block th:replace="~{common :: scripts}"></th:block>
+</body>
+</html>

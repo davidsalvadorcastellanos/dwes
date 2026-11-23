@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('Character Detail')}"></head>
+<body>
+<nav th:replace="~{menu :: menu('characters')}"></nav>
+
+<div class="container">
+    <h1 th:text="${character.name}"></h1>
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <p><strong>Status:</strong> <span th:text="${character.status}"></span></p>
+            <p><strong>Species:</strong> <span th:text="${character.species}"></span></p>
+            <p><strong>Gender:</strong> <span th:text="${character.gender}"></span></p>
+            <p><strong>Type:</strong> <span th:text="${character.type}"></span></p>
+            <p><strong>Weight:</strong> <span th:text="${character.weight}"></span></p>
+            <p><strong>Height:</strong> <span th:text="${character.height}"></span></p>
+            <p th:if="${character.location != null}">
+                <strong>Location:</strong>
+                <a th:href="@{/locations/{id}(id=${character.location.id})}">
+                    <span th:text="${character.location.name}"></span>
+                </a>
+            </p>
+
+            <img class="img-thumbnail" th:src="${character.image}" alt="Character image"/>
+            <p><strong>Episodes:</strong></p>
+            <ul class="list-group" th:if="${character.episodes != null}">
+                <li class="list-group-item" th:each="episode : ${character.episodes}">
+                    <a th:href="@{/episodes/{id}(id=${episode.id})}" th:text="${episode.name}"></a>
+                </li>
+            </ul>
+            <div th:if="${character.episodes == null or #lists.isEmpty(character.episodes)}" class="panel-body">
+                <em>No episodes available.</em>
+            </div>
+        </div>
+    </div>
+    <a th:href="@{/characters}" class="btn btn-default">Back</a>
+    <a th:href="@{/characters/edit/{id}(id=${character.id})}" class="btn btn-warning">Edit</a>
+</div>
+
+<th:block th:replace="~{common :: scripts}"></th:block>
+</body>
+</html>

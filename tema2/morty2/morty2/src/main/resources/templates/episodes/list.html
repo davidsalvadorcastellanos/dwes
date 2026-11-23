@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('Episodes List')}"></head>
+<body>
+<nav th:replace="~{menu :: menu('episodes')}"></nav>
+
+<div class="container">
+    <h1>Episodes</h1>
+    <table class="table table-striped table-hover">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Air Date</th>
+            <th>Episode Code</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${episodes}">
+            <td th:text="${e.name}"></td>
+            <td th:text="${e.airDate}"></td>
+            <td th:text="${e.episodeCode}"></td>
+            <td>
+                <a class="btn btn-primary btn-sm" th:href="@{/episodes/{id}(id=${e.id})}">View</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<th:block th:replace="~{common :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="navbar navbar-inverse" th:fragment="menu(active)">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">Rick & Morty</a>
+        <ul class="nav navbar-nav">
+            <li th:classappend="${active == 'characters'} ? 'active'"><a th:href="@{/characters}">Characters</a></li>
+            <li th:classappend="${active == 'episodes'} ? 'active'"><a th:href="@{/episodes}">Episodes</a></li>
+            <li th:classappend="${active == 'locations'} ? 'active'"><a th:href="@{/locations}">Locations</a></li>
+        </ul>
+    </div>
+</nav>
+</body>
+</html>

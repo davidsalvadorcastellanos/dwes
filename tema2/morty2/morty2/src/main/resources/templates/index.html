@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('Home')}"></head>
+<body>
+<nav th:replace="~{menu :: menu('')}"></nav>
+
+<div class="container text-center" style="margin-top: 50px;">
+    <h1>Welcome to Rick &amp; Morty App</h1>
+    <p class="lead">Explore characters, episodes, and locations from the multiverse.</p>
+
+    <div class="row" style="margin-top: 30px;">
+        <div class="col-md-4">
+            <a th:href="@{/characters}" class="btn btn-primary btn-lg btn-block">Characters</a>
+        </div>
+        <div class="col-md-4">
+            <a th:href="@{/episodes}" class="btn btn-success btn-lg btn-block">Episodes</a>
+        </div>
+        <div class="col-md-4">
+            <a th:href="@{/locations}" class="btn btn-info btn-lg btn-block">Locations</a>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{common :: scripts}"></th:block>
+</body>
+</html>

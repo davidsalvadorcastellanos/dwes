@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('Episode Detail')}"></head>
+<body>
+<nav th:replace="~{menu :: menu('episodes')}"></nav>
+
+<div class="container">
+    <h1 th:text="${episode.name}"></h1>
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <p><strong>Air Date:</strong> <span th:text="${episode.airDate}"></span></p>
+            <p><strong>Episode Code:</strong> <span th:text="${episode.episodeCode}"></span></p>
+            <p><strong>Characters:</strong></p>
+            <ul class="list-group" th:if="${episode.characters != null}">
+                <li class="list-group-item" th:each="character : ${episode.characters}">
+                    <a th:href="@{/characters/{id}(id=${character.id})}" th:text="${character.name}"></a>
+                    <span class="label label-default" th:text="${character.species}"></span>
+                    <span class="label label-info" th:text="${character.status}"></span>
+                </li>
+            </ul>
+            <div th:if="${episode.characters == null or #lists.isEmpty(episode.characters)}" class="panel-body">
+                <em>No characters available.</em>
+            </div>
+        </div>
+    </div>
+    <a th:href="@{/episodes}" class="btn btn-default">Back</a>
+</div>
+
+<th:block th:replace="~{common :: scripts}"></th:block>
+</body>
+</html>

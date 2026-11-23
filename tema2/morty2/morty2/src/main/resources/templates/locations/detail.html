@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('Location Detail')}"></head>
+<body>
+<nav th:replace="~{menu :: menu('locations')}"></nav>
+
+<div class="container">
+    <h1 th:text="${location.name}"></h1>
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <p><strong>Type:</strong> <span th:text="${location.type}"></span></p>
+            <p><strong>Dimension:</strong> <span th:text="${location.dimension}"></span></p>
+            <p><strong>Characters:</strong></p>
+            <ul class="list-group" th:if="${location.characters != null}">
+                <li class="list-group-item" th:each="character : ${location.characters}">
+                    <a th:href="@{/characters/{id}(id=${character.id})}" th:text="${character.name}"></a>
+                    <span class="label label-default" th:text="${character.species}"></span>
+                    <span class="label label-info" th:text="${character.status}"></span>
+                </li>
+            </ul>
+            <div th:if="${location.characters == null or #lists.isEmpty(location.characters)}" class="panel-body">
+                <em>No characters available.</em>
+            </div>
+        </div>
+    </div>
+    <a th:href="@{/locations}" class="btn btn-default">Back</a>
+</div>
+
+<th:block th:replace="~{common :: scripts}"></th:block>
+</body>
+</html>
