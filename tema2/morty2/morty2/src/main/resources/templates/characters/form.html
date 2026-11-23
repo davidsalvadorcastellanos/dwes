@@ -10,46 +10,74 @@
     <form th:action="@{/characters/save}" th:object="${character}" method="post">
         <input type="hidden" th:field="*{id}"/>
 
-        <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" class="form-control" id="name" th:field="*{name}" required maxlength="255"/>
+        <div class="form-group" th:classappend="${#fields.hasErrors('name')} ? 'has-error'">
+            <label>Name</label>
+            <input type="text" th:field="*{name}" class="form-control"/>
+            <div class="help-block" th:errors="*{name}"></div>
         </div>
 
-        <div class="form-group">
-            <label for="status">Status</label>
-            <input type="text" class="form-control" id="status" th:field="*{status}" maxlength="50"/>
+        <div class="form-group" th:classappend="${#fields.hasErrors('status')} ? 'has-error'">
+            <label>Status</label>
+            <input type="text" th:field="*{status}" class="form-control"/>
+            <div class="help-block" th:errors="*{status}"></div>
         </div>
 
-        <div class="form-group">
-            <label for="species">Species</label>
-            <input type="text" class="form-control" id="species" th:field="*{species}" maxlength="100"/>
+        <div class="form-group" th:classappend="${#fields.hasErrors('species')} ? 'has-error'">
+            <label>Species</label>
+            <input type="text" th:field="*{species}" class="form-control"/>
+            <div class="help-block" th:errors="*{species}"></div>
         </div>
 
-        <div class="form-group">
-            <label for="type">Type</label>
-            <input type="text" class="form-control" id="type" th:field="*{type}" maxlength="100"/>
+        <div class="form-group" th:classappend="${#fields.hasErrors('type')} ? 'has-error'">
+            <label>Type</label>
+            <input type="text" th:field="*{type}" class="form-control"/>
+            <div class="help-block" th:errors="*{type}"></div>
         </div>
 
-        <div class="form-group">
-            <label for="gender">Gender</label>
-            <select class="form-control" id="gender" th:field="*{gender}">
+        <div class="form-group" th:classappend="${#fields.hasErrors('gender')} ? 'has-error'">
+            <label>Gender</label>
+            <select th:field="*{gender}" class="form-control">
+                <option value="">-- Select gender --</option>
                 <option th:each="g : ${genders}" th:value="${g}" th:text="${g}"></option>
             </select>
+            <div class="help-block" th:errors="*{gender}"></div>
         </div>
 
         <div class="form-group">
-            <label for="image">Image URL</label>
-            <input type="text" class="form-control" id="image" th:field="*{image}" maxlength="255"/>
+            <label>Image URL</label>
+            <input type="text" th:field="*{image}" class="form-control"/>
         </div>
 
-        <div class="form-group">
-            <label for="weight">Weight (kg)</label>
-            <input type="number" step="any" min="0" class="form-control" id="weight" th:field="*{weight}"/>
+        <div class="form-group" th:classappend="${#fields.hasErrors('weight')} ? 'has-error'">
+            <label>Weight (kg)</label>
+            <input type="number" step="any" th:field="*{weight}" class="form-control"/>
+            <div class="help-block" th:errors="*{weight}"></div>
         </div>
 
-        <div class="form-group">
-            <label for="height">Height (m)</label>
-            <input type="number" step="any" min="0" class="form-control" id="height" th:field="*{height}"/>
+        <div class="form-group" th:classappend="${#fields.hasErrors('height')} ? 'has-error'">
+            <label>Height (m)</label>
+            <input type="number" step="any" th:field="*{height}" class="form-control"/>
+            <div class="help-block" th:errors="*{height}"></div>
+        </div>
+
+        <div class="form-group" th:classappend="${#fields.hasErrors('locationId')} ? 'has-error'">
+            <label>Location</label>
+            <select th:field="*{locationId}" class="form-control">
+                <option value="">-- Select location --</option>
+                <option th:each="l : ${locations}" th:value="${l.id}" th:text="${l.name}"></option>
+            </select>
+            <div class="help-block" th:errors="*{locationId}"></div>
+        </div>
+
+        <div class="form-group" th:classappend="${#fields.hasErrors('episodeIds')} ? 'has-error'">
+            <label>Episodes</label>
+            <div class="checkbox" th:each="e : ${episodes}">
+                <label>
+                    <input type="checkbox" th:value="${e.id}" th:field="*{episodeIds}"/>
+                    <span th:text="${e.episodeCode} + ' - ' + ${e.name}"></span>
+                </label>
+            </div>
+            <div class="help-block" th:errors="*{episodeIds}"></div>
         </div>
 
         <button type="submit" class="btn btn-primary">Save</button>

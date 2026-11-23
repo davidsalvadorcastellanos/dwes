@@ -19,6 +19,14 @@ public class EpisodeService {
         return repository.findAfter(LocalDate.of(2015, 12, 31));
     }
 
+    public List<Episode> findAllEpisodes() {
+        return repository.findAll();
+    }
+
+    public List<Episode> findAllById(List<Long> ids) {
+        return repository.findAllById(ids);
+    }
+
     public Episode findById(Long id) {
         return repository.findById(id).orElse(null);
     }

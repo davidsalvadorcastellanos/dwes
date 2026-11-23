@@ -46,34 +46,12 @@ public class CharacterService {
     }
 
     @Transactional
-    public Character save(Character form) {
-        if (form.getId() == null) {
-            form.setLocation(defaultLocation());
-            return repository.save(form);
-        }
-        Character existing = repository.findById(form.getId()).orElse(null);
-        if (existing == null) {
-            return null;
-        }
-        existing.setName(form.getName());
-        existing.setStatus(form.getStatus());
-        existing.setSpecies(form.getSpecies());
-        existing.setType(form.getType());
-        existing.setGender(form.getGender());
-        existing.setImage(form.getImage());
-        existing.setWeight(form.getWeight());
-        existing.setHeight(form.getHeight());
-        return repository.save(existing);
+    public Character save(Character character) {
+        return repository.save(character);
     }
 
-    private Location defaultLocation() {
-        return locationRepository.findAll().stream().findFirst().orElseGet(() -> {
-            Location location = new Location();
-            location.setName("Unknown");
-            location.setType("Unknown");
-            location.setDimension("Unknown");
-            return locationRepository.save(location);
-        });
+    public List<Character> findAllCharacters() {
+        return repository.findAll();
     }
 
     public List<CharacterSummary> findSummaries() {
